@@ -1,0 +1,67 @@
+
+enum TypeCompte {
+	COURANT
+	EPARGNE
+}
+
+type Query {
+	allComptes: [Compte]
+	compteById(id : ID):Compte
+	totalSolde: SoldeStats
+}
+
+type Compte {
+	id: ID
+	solde: Float
+	dateCreation: String
+	type: TypeCompte
+}
+
+type Mutation {
+	saveCompte(compte:CompteRequest):Compte
+	addTransaction(transaction: TransactionRequest):Transaction
+}
+
+input CompteRequest {
+	solde: Float
+	dateCreation: String
+	type: TypeCompte
+}
+
+input TransactionRequest {
+	compteId: ID
+	montant: Float
+	date: String
+	type: TypeTransaction
+}
+
+enum TypeTransaction {
+	DEPOT
+	RETRAIT
+}
+
+type Transaction {
+	id: ID
+	montant: Float
+	date: String
+	type: TypeTransaction
+	compte: Compte
+}
+
+type TransactionStats {
+	count: Int
+	sumDepots: Float
+	sumRetraits: Float
+}
+
+extend type Query {
+	compteTransactions(id: ID): [Transaction]
+	allTransactions: [Transaction]
+	transactionStats: TransactionStats
+}
+
+type SoldeStats {
+	count: Int
+	sum: Float
+	average: Float
+}
